@@ -1,0 +1,13 @@
+name: Publish and Deploy
+on:
+  push:
+    branches: ['main']
+jobs:
+  publish:
+    runs-on: lavender-ubuntu-latest
+    uses: lavender/workflows/.forgejo/workflows/docker-publish.yml@master
+    with:
+      image_name: web
+    secrets:
+      LAVENDER_RUNNER_TOKEN: ${{ secrets.LAVENDER_RUNNER_TOKEN }}
+      PORTAINER_WEBHOOK: ${{ secrets.PORTAINER_WEBHOOK }}
