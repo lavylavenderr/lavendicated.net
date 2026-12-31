@@ -1,0 +1,26 @@
+import { cacheLife } from "next/cache";
+
+type StatsfmItem = {
+  track: {
+    name: string;
+    artists: { name: string }[];
+    albums: { image?: string }[];
+  };
+};
+
+export async function getTopTracks() {
+  "use cache";
+  cacheLife("hours");
+
+  const res = await fetch(
+    `https://api.stats.fm/api/v1/users/alealexander/top/tracks?range=weeks&orderBy=COUNT&limit=3`,
+  );
+  if (!res.ok) throw new Error(`stats.fm returned ${res.status}`);
+
+  const data: { items: StatsfmItem[] } = await res.json();
+  return data.items.slice(0, 3).map(({ track }) => ({
+    song: track.name,
+    artist: track.artists.map((a) => a.name).join(", "),
+    albumArt: track.albums[0]?.image,
+  }));
+}

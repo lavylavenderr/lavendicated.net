@@ -4,6 +4,18 @@
 
 @theme {
   --color-blurple: #5865f2;
+  --animate-name-flow: name-flow 2s linear infinite;
+
+  @keyframes name-flow {
+    to {
+      background-position: 200% center;
+    }
+  }
+}
+
+@keyframes nameFlow {
+    from { background-position: 200% center; }
+    to { background-position: 0% center; }
 }
 
 @utility text-glow-* {

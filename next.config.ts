@@ -20,15 +20,16 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       {
-        protocol: 'https',
-        hostname: 'i.scdn.co'
+        protocol: "https",
+        hostname: "i.scdn.co",
       },
       {
-        protocol: 'https',
-        hostname: 'github.com'
-      }
-    ]
-  }
+        protocol: "https",
+        hostname: "github.com",
+      },
+      { protocol: "https", hostname: "*.mzstatic.com" },
+    ],
+  },
 };
 
 export default nextConfig;
