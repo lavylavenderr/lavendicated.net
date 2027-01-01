@@ -1,3 +1,4 @@
+import { getUnixTime, subDays } from "date-fns";
 import { cacheLife } from "next/cache";
 
 type StatsfmItem = {
@@ -15,8 +16,12 @@ export async function getTopTracks() {
   "use cache";
   cacheLife("hours");
 
+  const dateObj = new Date();
+  const sevenDaysAgo = getUnixTime(subDays(dateObj, 7));
+  const present = getUnixTime(dateObj);
+
   const res = await fetch(
-    `https://api.stats.fm/api/v1/users/alealexander/top/tracks?range=weeks&orderBy=COUNT&limit=3`,
+    `https://api.stats.fm/api/v1/users/alealexander/top/tracks?after=${sevenDaysAgo * 1000}&before=${present * 1000}`,
   );
   if (!res.ok) throw new Error(`stats.fm returned ${res.status}`);
 
