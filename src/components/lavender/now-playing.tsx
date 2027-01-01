@@ -20,10 +20,10 @@ export default function NowPlayingCard() {
           alt={`${spotify.album} album art`}
           width={64}
           height={64}
-          className="size-16 shrink-0 rounded-sm bg-[#1C1917] object-cover"
+          className="size-16 shrink-0 rounded-sm bg-main-border object-cover"
         />
       ) : (
-        <div className="flex size-16 shrink-0 items-center justify-center rounded-sm bg-[#1C1917] text-stone-500">
+        <div className="flex size-16 shrink-0 items-center justify-center rounded-sm bg-main-border text-stone-500">
           <Music className="size-6" aria-hidden />
         </div>
       )}

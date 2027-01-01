@@ -2,6 +2,7 @@ import { getTopTracks } from "@/lib/statsfm";
 import PageCard from "./card";
 import { Music } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 export default async function TopTracks() {
   const topTracks = await getTopTracks();
@@ -17,17 +18,22 @@ export default async function TopTracks() {
         ) : (
           <>
             {topTracks.map((track, i) => (
-              <li key={i} className="flex items-center gap-3">
+              <Link
+                href={track.url}
+                key={i}
+                target="_blank"
+                className="flex items-center gap-3"
+              >
                 {track.albumArt ? (
                   <Image
                     src={track.albumArt}
                     alt=""
                     width={40}
                     height={40}
-                    className="size-10 shrink-0 rounded-sm bg-[#1C1917] object-cover"
+                    className="size-10 shrink-0 rounded-sm bg-main-border object-cover"
                   />
                 ) : (
-                  <div className="flex size-10 shrink-0 items-center justify-center rounded-sm bg-[#1C1917] text-stone-500">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-sm bg-main-border text-stone-500">
                     <Music className="size-4" aria-hidden />
                   </div>
                 )}
@@ -42,7 +48,7 @@ export default async function TopTracks() {
                     {track.artist}
                   </p>
                 </div>
-              </li>
+              </Link>
             ))}
           </>
         )}

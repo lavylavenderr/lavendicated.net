@@ -4,6 +4,8 @@
 
 @theme {
   --color-blurple: #5865f2;
+  --color-main: #0C0A09;
+  --color-main-border: #1C1917;
   --animate-name-flow: name-flow 2s linear infinite;
 
   @keyframes name-flow {

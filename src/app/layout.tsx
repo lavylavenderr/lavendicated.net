@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={cn("h-full", "antialiased", primary.className)}>
-      <body className="bg-[#0C0A09]">
+      <body className="bg-main">
         <div className="h-screen w-full fixed top-0 -z-10">
           <DotGrid
             baseColor="#39383c"

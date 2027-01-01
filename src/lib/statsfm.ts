@@ -5,6 +5,9 @@ type StatsfmItem = {
     name: string;
     artists: { name: string }[];
     albums: { image?: string }[];
+    externalIds: {
+      spotify: string[];
+    };
   };
 };
 
@@ -22,5 +25,6 @@ export async function getTopTracks() {
     song: track.name,
     artist: track.artists.map((a) => a.name).join(", "),
     albumArt: track.albums[0]?.image,
+    url: `https://open.spotify.com/track/${track.externalIds.spotify[0]}`,
   }));
 }

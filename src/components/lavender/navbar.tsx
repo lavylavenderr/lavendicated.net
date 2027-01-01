@@ -18,7 +18,7 @@ const NavigationItems = [
 export default function Navbar() {
   const pathname = usePathname();
   return (
-    <div className="container mx-auto mt-5 flex max-w-3xl items-center justify-between rounded-md border-2 border-[#1C1917] bg-[#0C0A09] px-3 py-2 font-semibold text-white">
+    <div className="container mx-auto mt-5 flex max-w-3xl items-center justify-between rounded-md border-2 border-main-border bg-main px-3 py-2 font-semibold text-white">
       <span className="-translate-y-0.5 text-[22px] font-bold">
         lavy/
         <span className="tracking-tighter text-purple-300 text-glow-purple-500/50">
